@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reparación Tecno Alex</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* FONDO PRO */
+.fondo {
+    background: url('https://images.unsplash.com/photo-1580910051074-3eb694886505') no-repeat center/cover;
+    height: 100vh;
+}
+
+/* OVERLAY */
+.overlay {
+    background: rgba(0,0,0,0.75);
+    height: 100%;
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px;
+    animation: fadeIn 1s ease;
+}
+
+header h1 {
+    font-size: 40px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+/* TARJETAS */
+.servicios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    color: black;
+    width: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.08);
+}
+
+.card img {
+    width: 100%;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    animation: zoom 0.3s;
+}
+
+.item {
+    padding: 10px;
+    margin: 8px 0;
+    background: #eee;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.item:hover {
+    background: #ddd;
+}
+
+/* BOTÓN WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 65px;
+    height: 65px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulse 1.5s infinite;
+}
+
+.whatsapp img {
+    width: 35px;
+}
+
+/* ANIMACIONES */
+@keyframes zoom {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo">
+<div class="overlay">
+
+<header>
+<h1>Reparación Tecno Alex</h1>
+<p>Servicio rápido y confiable</p>
+</header>
+
+<div class="servicios">
+
+<div class="card" onclick="abrir('pantalla')">
+<h3>Pantallas</h3>
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+</div>
+
+<div class="card" onclick="abrir('bateria')">
+<h3>Baterías</h3>
+<img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7">
+</div>
+
+<div class="card" onclick="abrir('desbloqueo')">
+<h3>Desbloqueo</h3>
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d">
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content" id="contenido"></div>
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" onclick="mensajeGeneral()">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+</a>
+
+<script>
+
+let esMovil = /Android|iPhone/i.test(navigator.userAgent);
+
+function abrir(tipo){
+let c = document.getElementById("contenido");
+
+if(tipo==="pantalla"){
+c.innerHTML = `
+<h3>Pantallas</h3>
+<div class="item" onclick="enviar('Pantalla Samsung')">Samsung $800</div>
+<div class="item" onclick="enviar('Pantalla Motorola')">Motorola $700</div>
+<div class="item" onclick="enviar('Pantalla Xiaomi')">Xiaomi $650</div>`;
+}
+
+if(tipo==="bateria"){
+c.innerHTML = `
+<h3>Baterías</h3>
+<div class="item" onclick="enviar('Batería Samsung')">Samsung $300</div>
+<div class="item" onclick="enviar('Batería Motorola')">Motorola $250</div>`;
+}
+
+if(tipo==="desbloqueo"){
+c.innerHTML = `
+<h3>Desbloqueo</h3>
+<div class="item" onclick="enviar('Desbloqueo FRP')">FRP $200</div>
+<div class="item" onclick="enviar('Desbloqueo PIN')">PIN $150</div>`;
+}
+
+document.getElementById("modal").style.display="flex";
+}
+
+function enviar(servicio){
+let msg = encodeURIComponent("Hola, quiero " + servicio + " en mi celular");
+let url = "https://wa.me/529161167156?text=" + msg;
+
+if(esMovil){
+window.location.href = url;
+}else{
+window.open(url);
+}
+}
+
+function mensajeGeneral(){
+let msg = encodeURIComponent("Hola, quiero información sobre reparación");
+window.open("https://wa.me/529161167156?text="+msg);
+}
+
+window.onclick = function(e){
+if(e.target.id==="modal"){
+document.getElementById("modal").style.display="none";
+}
+}
+
+</script>
+
+</body>
+</html>
